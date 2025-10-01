@@ -1,0 +1,18 @@
+# my-fullstack-app/docker-compose.yml
+
+version: '3.8'
+
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "3001:3001"
+    restart: always
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "3000:80" # Expose the Nginx server on your machine's port 3000
+    restart: always
+    depends_on:
+      - backend
